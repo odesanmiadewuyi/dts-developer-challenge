@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caseworker Task Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="background-blob background-blob-a"></div>
+    <div class="background-blob background-blob-b"></div>
+
+    <header class="hero">
+      <p class="hero-kicker">HMCTS</p>
+      <h1>Caseworker Task Tracker</h1>
+      <p class="hero-subtitle">Create, track, and complete case tasks in one place.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-form">
+        <h2>Create Task</h2>
+        <form id="task-form" class="task-form" novalidate>
+          <label class="field">
+            <span>Title</span>
+            <input id="title" name="title" type="text" maxlength="120" required>
+          </label>
+
+          <label class="field">
+            <span>Description</span>
+            <textarea id="description" name="description" maxlength="1000" rows="4"></textarea>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Status</span>
+              <select id="status" name="status" required>
+                <option value="pending">Pending</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Due Date/Time</span>
+              <input id="dueDateTime" name="dueDateTime" type="datetime-local" required>
+            </label>
+          </div>
+
+          <button class="primary-button" type="submit">Create Task</button>
+        </form>
+        <p id="form-message" class="message hidden"></p>
+      </section>
+
+      <section class="panel panel-list">
+        <div class="panel-header">
+          <h2>Tasks</h2>
+          <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+        </div>
+        <p id="list-message" class="message hidden"></p>
+        <p id="empty-state" class="empty-state hidden">No tasks yet. Create one to get started.</p>
+        <ul id="tasks-list" class="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <li class="task-card">
+        <div class="task-card-head">
+          <h3 class="task-title"></h3>
+          <span class="status-chip"></span>
+        </div>
+        <p class="task-description"></p>
+        <p class="task-meta"></p>
+        <div class="task-actions">
+          <label class="inline-field">
+            <span>Status</span>
+            <select class="task-status-select">
+              <option value="pending">Pending</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+          <button type="button" class="danger-button task-delete-button">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+

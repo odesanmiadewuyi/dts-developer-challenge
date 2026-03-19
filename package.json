@@ -1,0 +1,15 @@
+{
+  "name": "dts-developer-challenge",
+  "version": "1.0.0",
+  "description": "Task tracker technical test solution with Node.js + SQLite",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node tests/validation.test.js && node tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}
